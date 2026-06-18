@@ -610,7 +610,9 @@ bool FxController::setPreset(int selected_preset, bool notify)
         for (auto e=0; e<FxEffects::EffectType::NumEffects; e++)
         {
             auto value = dfx_dsp_.getEffectValue(static_cast<DfxDsp::Effect>(e));
-            dfx_dsp_.setEffectValue(static_cast<DfxDsp::Effect>(e), value*10);
+            // Snap to the slider's integer 0..10 grid so a value that displays as 0
+            // becomes a true zero instead of leaving a residual boost.
+            dfx_dsp_.setEffectValue(static_cast<DfxDsp::Effect>(e), (float)juce::roundToInt(value * 10));
         }
 
         auto num_bands = getNumEqBands();
